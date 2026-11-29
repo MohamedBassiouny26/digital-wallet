@@ -136,6 +136,20 @@ GROUP BY a.id;
 
 ---
 
+## Running the tests
+
+```bash
+docker compose up -d postgres     # the suite uses its own `wallet_test` database
+pip install -r requirements-dev.txt
+
+pytest -m db                      # ledger logic against a real Postgres
+pytest -m e2e                     # through a real Restate server (needs Docker)
+pytest                            # everything
+```
+
+`tests/README.md` explains the two layers and lists the behaviours the suite
+pins that differ from this document.
+
 ## Verification
 
 - Replay all entries: total debits = total credits.
